@@ -2,68 +2,61 @@ package com.apps.quantitymeasurement;
 
 /**
  * QuantityMeasurementApp handles comparisons between different quantities.
- * UC2: Accommodates Equality Check for Inches along with Feet.
+ * UC4: Extends units to include Yards and Centimeters.
  */
 public class QuantityMeasurementApp {
 
- 
-    public static class Feet {
-        private final double value;
+    /**
+     * Enum updated to include Yards and Centimeters[cite: 454].
+     * Base unit: Inches.
+     */
+    public enum LengthUnit {
+        FEET(12.0),
+        INCHES(1.0),
+        YARD(36.0),        // 1 Yard = 3 Feet * 12 Inches [cite: 477]
+        CENTIMETER(0.4);   // 1 cm = 0.4 inches as per UC4 requirements
 
-        public Feet(double value) {
+        private final double conversionFactor;
+
+        LengthUnit(double conversionFactor) {
+            this.conversionFactor = conversionFactor;
+        }
+
+        public double getConversionFactor() {
+            return conversionFactor;
+        }
+    }
+
+    public static class Length {
+        private final double value;
+        private final LengthUnit unit;
+
+        public Length(double value, LengthUnit unit) {
             this.value = value;
+            this.unit = unit;
+        }
+
+        private double convertToBaseUnit() {
+            return this.value * this.unit.getConversionFactor();
         }
 
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
             if (obj == null || getClass() != obj.getClass()) return false;
-            Feet feet = (Feet) obj;
-            return Double.compare(feet.value, this.value) == 0;
+            Length that = (Length) obj;
+            return Double.compare(this.convertToBaseUnit(), that.convertToBaseUnit()) == 0;
         }
-    }
-
-    /**
-     * Inner class to represent Inches measurement[cite: 304].
-     */
-    public static class Inches {
-        private final double value;
-
-        public Inches(double value) {
-            this.value = value;
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            Inches inches = (Inches) obj;
-            return Double.compare(inches.value, this.value) == 0;
-        }
-    }
-
-    /**
-     * Static method to demonstrate Feet equality check[cite: 305].
-     */
-    public static void demonstrateFeetEquality() {
-        Feet feet1 = new Feet(1.0);
-        Feet feet2 = new Feet(1.0);
-        System.out.println("Feet Input: 1.0 ft and 1.0 ft");
-        System.out.println("Output: Equal (" + feet1.equals(feet2) + ")");
-    }
-
-    /**
-     * Static method to demonstrate Inches equality check[cite: 307].
-     */
-    public static void demonstrateInchesEquality() {
-        Inches inch1 = new Inches(1.0);
-        Inches inch2 = new Inches(1.0);
-        System.out.println("Inches Input: 1.0 in and 1.0 in");
-        System.out.println("Output: Equal (" + inch1.equals(inch2) + ")");
     }
 
     public static void main(String[] args) {
-        demonstrateFeetEquality();
-        demonstrateInchesEquality();
+        // Example demonstrations
+        Length threeFeet = new Length(3.0, LengthUnit.FEET);
+        Length oneYard = new Length(1.0, LengthUnit.YARD);
+        System.out.println("1 Yard == 3 Feet: " + oneYard.equals(threeFeet));
+
+        Length oneInch = new Length(1.0, LengthUnit.INCHES);
+        Length twoPointFiveCm = new Length(2.5, LengthUnit.CENTIMETER);
+        System.out.println("1 Inch == 2.5 CM: " + oneInch.equals(twoPointFiveCm));
     }
 }
