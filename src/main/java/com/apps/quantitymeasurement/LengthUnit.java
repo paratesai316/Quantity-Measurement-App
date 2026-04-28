@@ -1,5 +1,9 @@
 package com.apps.quantitymeasurement;
 
+/**
+ * LengthUnit enumeration defines various units of length measurement
+ * along with their conversion factors relative to inches.
+ */
 public enum LengthUnit {
     FEET(12.0),
     INCHES(1.0),
@@ -17,7 +21,7 @@ public enum LengthUnit {
     }
 
     /**
-     * Converts a value from this unit to the base unit (Inches).
+     * Responsibility: Convert a value in this unit to the base unit (Inches).
      */
     public double convertToBaseUnit(double value) {
         double result = value * this.conversionFactor;
@@ -25,7 +29,7 @@ public enum LengthUnit {
     }
 
     /**
-     * Converts a base unit value (Inches) to this unit.
+     * Responsibility: Convert a base unit value (Inches) to this unit.
      */
     public double convertFromBaseUnit(double baseValue) {
         double result = baseValue / this.conversionFactor;
